@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreetCar vs Human</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside>
+  <h1><span class="car">StreetCar</span> vs <span class="human">Human</span></h1>
+  <p class="lead">Take the streetcar (or two), or just walk there?</p>
+  {% if demo %}<p class="notice">Demo mode: this line and its streetcars are made up.</p>{% endif %}
+  <div class="tabs">
+    <button type="button" id="tabTrip" aria-pressed="true">My trip</button>
+    <button type="button" id="tabStops" aria-pressed="false">Pick stops</button>
+  </div>
+  <form id="tripForm">
+    <div class="place"><label for="fromText">From</label>
+      <input id="fromText" autocomplete="off" placeholder="Place or address">
+      <div class="matches" id="fromMatches"></div>
+      <button type="button" id="locate" class="plain">Use my location</button></div>
+    <div class="place"><label for="toText">To</label>
+      <input id="toText" autocomplete="off" placeholder="Place or address">
+      <div class="matches" id="toMatches"></div></div>
+    <p id="hint" role="status">You can also click the map to set each end, and drag the pins.</p>
+  </form>
+  <form id="stopForm" hidden>
+    <label>Route <select id="route"></select></label>
+    <label>Direction <select id="direction"></select></label>
+    <label>Start <select id="from"></select></label>
+    <label>Finish <select id="to"></select></label>
+  </form>
+  <div class="go">
+    <label>Your pace <select id="speed">
+      <option value="4">Stroll, 4 km/h</option>
+      <option value="5" selected>Normal walk, 5 km/h</option>
+      <option value="6">Late for work, 6 km/h</option>
+      <option value="10">Jogging, 10 km/h</option>
+    </select></label>
+    <button id="go" type="button">Race</button>
+  </div>
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="verdict"></h2>
+    <p id="detail"></p>
+    <div class="lane"><b class="car" id="carName">Streetcar</b><i><u id="barCar"></u></i><span id="timeCar"></span></div>
+    <div class="lane"><b class="human">Human</b><i><u id="barHuman"></u></i><span id="timeHuman"></span></div>
+    <p id="source"></p>
+    <div id="options" class="options"></div>
+    <ol id="legs"></ol>
+    <h3 id="reach"></h3>
+    <ol id="stops"></ol>
+    <button id="share" type="button">Copy result</button>
+  </section>
+</aside>
+<main><div id="map"></div><p id="clock" hidden></p></main>
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

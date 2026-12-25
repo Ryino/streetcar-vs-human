@@ -1,0 +1,59 @@
+:root { --car: #b3121d; --human: #0b5fa5; --ink: #1b1d21; --soft: #5a6069; --line: #d5d9de; --bg: #f4f5f7; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: grid; grid-template-columns: 370px 1fr; color: var(--ink);
+  background: var(--bg); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+aside { overflow-y: auto; padding: 24px; }
+main { position: relative; }
+#map { position: absolute; inset: 0; }
+h1 { margin: 0; font-size: 29px; line-height: 1.1; letter-spacing: -.02em; }
+.car { color: var(--car); } .human { color: var(--human); }
+.lead { margin: 8px 0 18px; color: var(--soft); }
+.notice { background: #fff3c9; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+form { display: grid; gap: 11px; }
+label { display: grid; gap: 3px; font-size: 14px; font-weight: 600; }
+select, button { font: inherit; width: 100%; min-height: 42px; border-radius: 6px; }
+select { padding: 0 8px; border: 1px solid #a9b0b8; background: #fff; color: var(--ink); }
+button { border: 0; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#share { background: none; color: var(--ink); border: 1px solid #a9b0b8; margin-top: 14px; }
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+#result { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+h2 { margin: 0; font-size: 25px; line-height: 1.15; }
+#detail { margin: 6px 0 14px; }
+.lane { display: grid; grid-template-columns: 78px 1fr 62px; gap: 8px; align-items: center; margin: 7px 0; font-size: 14px; }
+.lane i { height: 13px; background: #dfe3e8; border-radius: 7px; overflow: hidden; }
+.lane u { display: block; height: 100%; width: 0; }
+#barCar { background: var(--car); } #barHuman { background: var(--human); }
+.lane span { text-align: right; font-variant-numeric: tabular-nums; }
+#source { font-size: 14px; color: var(--soft); }
+h3 { font-size: 16px; margin: 18px 0 6px; }
+ol { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+li b { white-space: nowrap; }
+#clock { position: absolute; z-index: 900; top: 14px; right: 14px; margin: 0; background: var(--ink); color: #fff;
+  padding: 7px 13px; border-radius: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.runner { display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 19px; box-shadow: 0 1px 5px #0006; }
+.runner.c { border: 3px solid var(--car); } .runner.h { border: 3px solid var(--human); }
+@media (max-width: 760px) {
+  body { display: block; height: auto; }
+  main { height: 55vh; }
+  aside { overflow: visible; }
+}
+[hidden] { display: none !important; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
+.tabs button { background: #fff; color: var(--ink); border: 1px solid #a9b0b8; min-height: 38px; font-weight: 600; }
+.tabs button:first-child { border-radius: 6px 0 0 6px; } .tabs button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.place { display: grid; gap: 5px; }
+input { font: inherit; width: 100%; min-height: 42px; padding: 0 10px; border: 1px solid #a9b0b8; border-radius: 6px; }
+.plain { background: none; color: var(--human); min-height: 30px; padding: 0; text-align: left; width: auto; justify-self: start; font-size: 14px; }
+.matches { display: grid; }
+.matches button { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 0; text-align: left;
+  padding: 7px 10px; font-weight: 600; font-size: 14px; }
+.matches small { display: block; font-weight: 400; color: var(--soft); }
+#hint { margin: 0; font-size: 14px; color: var(--soft); }
+.go { display: grid; gap: 11px; margin-top: 11px; }
+.options { display: grid; gap: 6px; margin: 12px 0; }
+.options button { display: flex; justify-content: space-between; gap: 10px; background: #fff; color: var(--ink);
+  border: 1px solid #a9b0b8; font-weight: 600; font-size: 14px; padding: 0 12px; align-items: center; }
+.options button[aria-pressed="true"] { border: 2px solid var(--car); }
